@@ -161,7 +161,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       "content",
-      theme === "dark" ? "#111712" : "#f4f6f3",
+      theme === "dark" ? "#080808" : "#f4f6f3",
     );
   }, [theme]);
 

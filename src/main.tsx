@@ -4,6 +4,14 @@ import "./index.css";
 import App from "./App.tsx";
 import { AppProvider } from "./context/AppContext";
 
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    void navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
+      console.error("Ratewise offline support could not be started.", error);
+    });
+  });
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AppProvider>

@@ -30,6 +30,38 @@
   gap: 11px;
 }
 
+.install-button {
+  display: inline-flex;
+  height: 35px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #dce5d5;
+  border-radius: 10px;
+  background: #f3f7ed;
+  color: #526b35;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.install-button:hover {
+  border-color: #c4d6aa;
+  background: #eaf2df;
+  color: #3f5726;
+}
+
+.install-button svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
 .theme-toggle {
   display: grid;
   width: 35px;
@@ -648,6 +680,63 @@ a:focus-visible {
   font-size: 9px;
 }
 
+.install-help-layer {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.install-help-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(19, 29, 24, 0.48);
+  cursor: default;
+  backdrop-filter: blur(3px);
+}
+
+.install-help {
+  position: relative;
+  width: min(100%, 390px);
+  padding: 20px;
+  border: 1px solid #e7ebe7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgba(17, 30, 23, 0.24);
+}
+
+.install-help__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.install-help__heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.install-help__heading h2 {
+  margin: 0;
+  color: #202b25;
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.65px;
+}
+
+.install-help__copy {
+  margin: 14px 0 0;
+  color: #68736c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
 @media (max-width: 960px) {
   .currency-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -826,8 +915,21 @@ a:focus-visible {
   background: #252525;
 }
 
+:root[data-theme="dark"] .install-button {
+  border-color: #414141;
+  background: #242424;
+  color: #d4efaa;
+}
+
+:root[data-theme="dark"] .install-button:hover {
+  border-color: #5b6f40;
+  background: #303030;
+  color: #e2f4c4;
+}
+
 :root[data-theme="dark"] .converter-panel,
-:root[data-theme="dark"] .currency-picker {
+:root[data-theme="dark"] .currency-picker,
+:root[data-theme="dark"] .install-help {
   border-color: #2b2b2b;
   background: #141414;
   box-shadow:
@@ -948,6 +1050,18 @@ a:focus-visible {
 
 :root[data-theme="dark"] .currency-picker__message {
   color: #b8b8b8;
+}
+
+:root[data-theme="dark"] .install-help__heading h2 {
+  color: #f0f0f0;
+}
+
+:root[data-theme="dark"] .install-help__copy {
+  color: #b8b8b8;
+}
+
+:root[data-theme="dark"] .install-help-backdrop {
+  background: rgba(0, 0, 0, 0.68);
 }
 
 :root[data-theme="dark"] button:focus-visible,
