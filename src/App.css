@@ -346,11 +346,6 @@
   background: #fff;
 }
 
-.currency-card__amount-label {
-  display: block;
-  margin-top: 8px;
-}
-
 .currency-card__amount {
   display: block;
   width: 100%;
@@ -366,19 +361,12 @@
   white-space: nowrap;
 }
 
-.currency-card__amount--input {
-  margin-top: 0;
+.currency-card__amount--button {
   padding: 0;
   border: 0;
-  outline: 0;
   background: transparent;
-  caret-color: #759744;
-}
-
-.currency-card__amount--input:focus-visible {
-  text-decoration: underline;
-  text-decoration-color: #bfd395;
-  text-underline-offset: 4px;
+  text-align: left;
+  cursor: pointer;
 }
 
 .currency-card__country {
@@ -474,14 +462,14 @@
   color: #89a84e;
 }
 
+.keypad {
+  max-width: 310px;
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid #83a54d;
   outline-offset: 3px;
-}
-
-.keypad {
-  max-width: 310px;
 }
 
 .currency-picker-layer {
@@ -920,10 +908,6 @@ a:focus-visible {
 :root[data-theme="dark"] .currency-card--active .currency-card__chevron {
   background: #33432b;
   color: #d1e8ad;
-}
-
-:root[data-theme="dark"] .currency-card__amount--input {
-  color: #f0f5f1;
 }
 
 :root[data-theme="dark"] .panel-divider,

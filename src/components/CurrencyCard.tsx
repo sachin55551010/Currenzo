@@ -8,6 +8,7 @@ type CurrencyCardProps = {
 
 function formatAmount(value: number) {
   if (!Number.isFinite(value)) return "—";
+  if (value === 0) return "0";
 
   // Trim the decimal text before formatting so the displayed amount never rounds up.
   const isNegative = value < 0;
@@ -39,35 +40,34 @@ function formatAmount(value: number) {
 }
 
 export function CurrencyCard({ currency, index }: CurrencyCardProps) {
-  const { activeIndex, activeCurrency, amount, selectActiveSlot, setAmount, convert } = useAppContext();
+  const { activeIndex, activeCurrency, amount, selectActiveSlot, convert } = useAppContext();
   const isActive = activeIndex === index;
   const convertedAmount = convert(Number(amount || 0), activeCurrency.code, currency.code);
+
+  const activateAmount = () => {
+    selectActiveSlot(index);
+  };
 
   return (
     <article className={`currency-card${isActive ? " currency-card--active" : ""}`}>
       <CurrencyPicker currency={currency} index={index} />
 
       {isActive ? (
-        <label className="currency-card__amount-label">
-            <span className="sr-only">Amount in {currency.name}</span>
-          <input
-            className="currency-card__amount currency-card__amount--input"
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            value={amount}
-            onFocus={() => selectActiveSlot(index)}
-            onChange={(event) => setAmount(event.target.value)}
-            aria-label={`Amount in ${currency.name}`}
-          />
-        </label>
-      ) : (
         <output
           className="currency-card__amount"
-          aria-label={`${formatAmount(convertedAmount)} ${currency.code}`}
+          aria-label={`Amount in ${currency.name}: ${amount || "0"}`}
+        >
+          {amount || "0"}
+        </output>
+      ) : (
+        <button
+          className="currency-card__amount currency-card__amount--button"
+          type="button"
+          onClick={activateAmount}
+          aria-label={`Edit amount in ${currency.name}; ${formatAmount(convertedAmount)} ${currency.code}`}
         >
           {formatAmount(convertedAmount)}
-        </output>
+        </button>
       )}
       <span className="currency-card__country">{currency.name}</span>
     </article>

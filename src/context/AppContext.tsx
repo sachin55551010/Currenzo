@@ -222,6 +222,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const activeCurrency = selectedCurrencies[activeIndex];
 
+  const selectActiveSlot = useCallback(
+    (index: number) => {
+      if (index === activeIndex) return;
+
+      const nextCurrency = selectedCurrencies[index];
+      if (!nextCurrency) return;
+
+      const convertedAmount = convert(
+        Number(amount || 0),
+        activeCurrency.code,
+        nextCurrency.code,
+      );
+      if (Number.isFinite(convertedAmount)) {
+        setAmountState(cleanAmount(convertedAmount.toFixed(2)));
+      }
+      setActiveIndex(index);
+    },
+    [activeCurrency.code, activeIndex, amount, convert, selectedCurrencies],
+  );
+
   const value = useMemo<AppContextValue>(
     () => ({
       selectedCurrencies,
@@ -236,7 +256,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       theme,
       toggleTheme,
       selectCurrency,
-      selectActiveSlot: setActiveIndex,
+      selectActiveSlot,
       setAmount,
       appendDigit,
       appendDecimal,
@@ -258,6 +278,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       theme,
       toggleTheme,
       selectCurrency,
+      selectActiveSlot,
       setAmount,
       appendDigit,
       appendDecimal,
