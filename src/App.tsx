@@ -52,25 +52,11 @@ function ThemeIcon({ theme }: { theme: "light" | "dark" }) {
 
 function App() {
   const {
-    activeCurrency,
-    rates,
-    rateSource,
-    rateDate,
     isRefreshing,
     refreshRates,
     theme,
     toggleTheme,
   } = useAppContext();
-  const quoteCurrency = activeCurrency.code === "EUR" ? "USD" : "EUR";
-  const exchangeRate = rates[quoteCurrency] / rates[activeCurrency.code];
-  const rateDescription =
-    rateSource === "live"
-      ? rateDate
-        ? `Updated ${new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(`${rateDate}T12:00:00`))}`
-        : "Live rates"
-      : rateSource === "backup"
-        ? "Backup rates"
-        : "Loading rates";
 
   return (
     <main className="app-shell">
@@ -84,6 +70,16 @@ function App() {
         </a>
         <div className="topbar__actions">
           <button
+            className="refresh-button"
+            type="button"
+            onClick={() => void refreshRates()}
+            disabled={isRefreshing}
+            aria-label="Refresh exchange rates"
+            title="Refresh exchange rates"
+          >
+            <RefreshIcon />
+          </button>
+          <button
             className="theme-toggle"
             type="button"
             onClick={toggleTheme}
@@ -94,37 +90,6 @@ function App() {
           </button>
         </div>
       </header>
-
-      <section className="intro" id="top">
-        <h1>Currency converter</h1>
-        <div className="rate-pill" aria-live="polite">
-          <span className="rate-pill__icon" aria-hidden="true">
-            ↗
-          </span>
-          <span className="rate-pill__content">
-            <span className="rate-pill__value">
-              1 {activeCurrency.code} <span>=</span>{" "}
-              {Number.isFinite(exchangeRate)
-                ? exchangeRate.toLocaleString("en-US", {
-                    maximumFractionDigits: 4,
-                  })
-                : "—"}{" "}
-              {quoteCurrency}
-            </span>
-            <span className="rate-pill__caption">{rateDescription}</span>
-          </span>
-          <button
-            className="refresh-button"
-            type="button"
-            onClick={() => void refreshRates()}
-            disabled={isRefreshing}
-            aria-label="Refresh exchange rates"
-            title="Refresh exchange rates"
-          >
-            <RefreshIcon />
-          </button>
-        </div>
-      </section>
 
       <div className="converter-panel">
         <CurrencyGrid />

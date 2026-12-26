@@ -7,11 +7,15 @@ export function CurrencyGrid() {
   return (
     <section className="currency-section" aria-labelledby="currency-heading">
       <div className="section-heading">
-        <h2 id="currency-heading">Convert from</h2>
+        <h2 id="currency-heading">Currency Converter</h2>
       </div>
       <div className="currency-grid">
         {selectedCurrencies.map((currency, index) => (
-          <CurrencyCard currency={currency} index={index} key={`slot-${index}`} />
+          <CurrencyCard
+            currency={currency}
+            index={index}
+            key={`slot-${index}`}
+          />
         ))}
       </div>
     </section>

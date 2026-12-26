@@ -10,8 +10,6 @@
 
 .topbar,
 .brand,
-.rate-pill,
-.rate-pill__content,
 .section-heading,
 .currency-card__select,
 .app-footer {
@@ -20,7 +18,7 @@
 }
 
 .topbar {
-  height: 46px;
+  height: 30px;
   justify-content: space-between;
 }
 
@@ -40,7 +38,10 @@
   background: #fff;
   color: #69786d;
   cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
 }
 
 .theme-toggle:hover {
@@ -91,15 +92,6 @@
   letter-spacing: -0.7px;
 }
 
-.intro {
-  min-height: 112px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 4px;
-}
-
 .eyebrow {
   margin: 0 0 8px;
   color: #77953f;
@@ -110,80 +102,26 @@
   text-transform: uppercase;
 }
 
-.intro h1 {
-  margin: 0;
-  color: #17211e;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(27px, 3vw, 33px);
-  font-weight: 700;
-  letter-spacing: -1.4px;
-  line-height: 1.08;
-}
-
-.rate-pill {
-  min-width: 276px;
-  gap: 12px;
-  padding: 12px 12px 12px 13px;
-  border: 1px solid #e8ece8;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 5px 14px rgba(29, 48, 38, 0.035);
-}
-
-.rate-pill__icon {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  place-items: center;
-  border-radius: 10px;
-  background: #eff5e8;
-  color: #648336;
-  font-size: 18px;
-}
-
-.rate-pill__content {
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-}
-
-.rate-pill__value {
-  color: #29332e;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.rate-pill__value span {
-  color: #a0a9a3;
-  font-weight: 400;
-}
-
-.rate-pill__caption {
-  color: #8b958f;
-  font-size: 10px;
-}
-
 .refresh-button {
   display: grid;
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
   place-items: center;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: #839089;
+  border: 1px solid #e4e9e3;
+  border-radius: 10px;
+  background: #fff;
+  color: #69786d;
   cursor: pointer;
-  transition: color 150ms ease, background 150ms ease;
+  transition:
+    color 150ms ease,
+    background 150ms ease;
 }
 
 .refresh-button:hover:not(:disabled) {
-  background: #f0f4ec;
-  color: #536f2d;
+  border-color: #cfdcc4;
+  background: #f7faf4;
+  color: #557431;
 }
 
 .refresh-button:disabled {
@@ -197,11 +135,14 @@
 }
 
 .converter-panel {
+  margin-top: 12px;
   padding: 25px 20px 26px;
   border: 1px solid #e7ebe7;
   border-radius: 19px;
   background: #fff;
-  box-shadow: 0 15px 40px rgba(30, 49, 39, 0.045), 0 2px 6px rgba(30, 49, 39, 0.02);
+  box-shadow:
+    0 15px 40px rgba(30, 49, 39, 0.045),
+    0 2px 6px rgba(30, 49, 39, 0.02);
 }
 
 .section-heading {
@@ -238,7 +179,10 @@
   border: 1px solid #eaeeea;
   border-radius: 12px;
   background: #fff;
-  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .currency-card:hover {
@@ -416,7 +360,10 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 100ms ease, border-color 150ms ease, background 150ms ease;
+  transition:
+    transform 100ms ease,
+    border-color 150ms ease,
+    background 150ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -718,23 +665,6 @@ a:focus-visible {
     padding-top: 16px;
   }
 
-  .intro {
-    min-height: auto;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-    padding: 20px 2px;
-  }
-
-  .intro h1 {
-    font-size: 27px;
-  }
-
-  .rate-pill {
-    width: 100%;
-    min-width: 0;
-  }
-
   .converter-panel {
     padding: 20px 10px;
     border-radius: 16px;
@@ -828,7 +758,6 @@ a:focus-visible {
   color: #a8c77a;
 }
 
-:root[data-theme="dark"] .intro h1,
 :root[data-theme="dark"] .section-heading h2,
 :root[data-theme="dark"] .currency-card__code,
 :root[data-theme="dark"] .currency-card__amount,
@@ -841,24 +770,15 @@ a:focus-visible {
   background: #2b3c2e;
 }
 
-:root[data-theme="dark"] .rate-pill,
 :root[data-theme="dark"] .converter-panel,
 :root[data-theme="dark"] .currency-picker {
   border-color: #2b372e;
   background: #19221b;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-:root[data-theme="dark"] .rate-pill__value {
-  color: #e2eae4;
-}
-
-:root[data-theme="dark"] .rate-pill__value span,
-:root[data-theme="dark"] .rate-pill__caption {
-  color: #a0aca4;
-}
-
-:root[data-theme="dark"] .rate-pill__icon,
 :root[data-theme="dark"] .keypad-heading__currency {
   border-color: #34432f;
   background: #263321;
