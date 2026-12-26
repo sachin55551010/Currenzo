@@ -1,11 +1,12 @@
-#root {
-  min-height: 100vh;
-}
-
 .app-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
   width: min(1200px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 22px 0 30px;
+  flex-direction: column;
+  padding: 14px 0;
+  overflow: hidden;
 }
 
 .topbar,
@@ -19,6 +20,7 @@
 
 .topbar {
   height: 30px;
+  flex: 0 0 30px;
   justify-content: space-between;
 }
 
@@ -135,8 +137,13 @@
 }
 
 .converter-panel {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
   margin-top: 12px;
-  padding: 25px 20px 26px;
+  padding: 20px;
+  overflow: hidden;
   border: 1px solid #e7ebe7;
   border-radius: 19px;
   background: #fff;
@@ -149,6 +156,11 @@
   justify-content: space-between;
   gap: 14px;
   margin-bottom: 15px;
+}
+
+.currency-section {
+  min-height: 0;
+  flex: 0 1 auto;
 }
 
 .section-heading h2 {
@@ -308,27 +320,43 @@
 }
 
 .panel-divider {
+  flex: 0 0 1px;
   height: 1px;
   margin: 23px 0 20px;
   background: #edf0ed;
 }
 
+.keypad-section {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
 .keypad {
   display: grid;
+  width: 100%;
+  height: min(100%, 270px);
+  min-height: 0;
+  max-width: 440px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .key {
   display: grid;
-  min-height: 39px;
+  min-height: 0;
   place-items: center;
   border: 1px solid #edf0ec;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #fafbfa;
   color: #3c4840;
-  font-size: 14px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(17px, 1.8vw, 20px);
   font-weight: 600;
+  box-shadow: 0 2px 5px rgba(30, 49, 39, 0.035);
   cursor: pointer;
   transition:
     transform 100ms ease,
@@ -350,13 +378,13 @@
   border-color: #e9ede8;
   background: #f2f5f0;
   color: #62734f;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .key--utility svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .key--zero {
@@ -377,10 +405,6 @@
 
 .app-footer span span {
   color: #89a84e;
-}
-
-.keypad {
-  max-width: 310px;
 }
 
 button:focus-visible,
@@ -633,11 +657,12 @@ a:focus-visible {
 @media (max-width: 760px) {
   .app-shell {
     width: min(100% - 20px, 560px);
-    padding-top: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
   .converter-panel {
-    padding: 20px 10px;
+    padding: 14px 10px;
     border-radius: 16px;
   }
 
@@ -649,13 +674,13 @@ a:focus-visible {
   .keypad {
     width: 100%;
     max-width: none;
+    height: min(100%, 220px);
     gap: 9px;
   }
 
   .key {
-    min-height: 48px;
     border-radius: 10px;
-    font-size: 16px;
+    font-size: clamp(13px, 4vw, 16px);
   }
 
   .currency-card {
@@ -691,6 +716,66 @@ a:focus-visible {
     flex-direction: column;
     gap: 6px;
     padding: 14px 3px 0;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 760px) {
+  .keypad {
+    height: min(100%, 250px);
+    gap: 10px;
+  }
+
+  .key {
+    border-radius: 12px;
+    font-size: 18px;
+  }
+}
+
+@media (max-height: 700px) {
+  .app-shell {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .converter-panel {
+    margin-top: 8px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+
+  .section-heading {
+    margin-bottom: 8px;
+  }
+
+  .currency-grid {
+    gap: 7px;
+  }
+
+  .currency-card {
+    min-height: 60px;
+    padding-top: 6px;
+    padding-bottom: 5px;
+  }
+
+  .currency-card__flag {
+    width: 23px;
+    height: 23px;
+    flex-basis: 23px;
+    font-size: 14px;
+  }
+
+  .currency-card__amount {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .panel-divider {
+    margin: 11px 0 9px;
+  }
+
+  .keypad {
+    height: min(100%, 180px);
+    gap: 6px;
   }
 }
 
