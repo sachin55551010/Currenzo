@@ -3,7 +3,7 @@
 }
 
 .app-shell {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1200px, calc(100% - 32px));
   margin: 0 auto;
   padding: 22px 0 30px;
 }
@@ -197,7 +197,7 @@
 }
 
 .converter-panel {
-  padding: 25px 27px 26px;
+  padding: 25px 20px 26px;
   border: 1px solid #e7ebe7;
   border-radius: 19px;
   background: #fff;
@@ -714,7 +714,7 @@ a:focus-visible {
 
 @media (max-width: 760px) {
   .app-shell {
-    width: min(100% - 36px, 560px);
+    width: min(100% - 20px, 560px);
     padding-top: 16px;
   }
 
@@ -736,7 +736,7 @@ a:focus-visible {
   }
 
   .converter-panel {
-    padding: 20px 16px;
+    padding: 20px 10px;
     border-radius: 16px;
   }
 
@@ -987,12 +987,12 @@ a:focus-visible {
 
 @media (max-width: 380px) {
   .app-shell {
-    width: calc(100% - 24px);
+    width: calc(100% - 12px);
   }
 
   .converter-panel {
-    padding-right: 11px;
-    padding-left: 11px;
+    padding-right: 8px;
+    padding-left: 8px;
   }
 
   .currency-card {
