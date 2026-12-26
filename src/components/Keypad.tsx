@@ -10,34 +10,31 @@ function BackspaceIcon() {
 }
 
 export function Keypad() {
-  const { activeCurrency, appendDigit, appendDecimal, clearAmount, deleteDigit } = useAppContext();
+  const { appendDigit, appendDecimal, clearAmount, deleteDigit } = useAppContext();
+  const renderNumberKey = (key: string) => (
+    <button
+      className={`key${key === "0" ? " key--zero" : ""}`}
+      key={key}
+      type="button"
+      onClick={() => (key === "." ? appendDecimal() : appendDigit(key))}
+    >
+      {key}
+    </button>
+  );
 
   return (
-    <section className="keypad-section" aria-labelledby="keypad-heading">
-      <div className="section-heading keypad-heading">
-        <div>
-          <p className="eyebrow">Enter amount</p>
-          <h2 id="keypad-heading">Number pad</h2>
-        </div>
-        <span className="keypad-heading__currency">Editing {activeCurrency.code}</span>
-      </div>
-
-      <div className="keypad" aria-label="Amount keypad">
+    <section className="keypad-section" aria-label="Amount keypad">
+      <div className="keypad">
+        {["7", "8", "9"].map(renderNumberKey)}
         <button className="key key--utility" type="button" onClick={clearAmount}>C</button>
+        {["4", "5", "6"].map(renderNumberKey)}
         <button className="key key--utility" type="button" onClick={deleteDigit} aria-label="Delete last digit">
           <BackspaceIcon />
         </button>
+        {["1", "2", "3", "."].map(renderNumberKey)}
         <span className="keypad__spacer" aria-hidden="true" />
-        {["7", "8", "9", "4", "5", "6", "1", "2", "3", ".", "0"].map((key) => (
-          <button
-            className={`key${key === "0" ? " key--zero" : ""}`}
-            key={key}
-            type="button"
-            onClick={() => (key === "." ? appendDecimal() : appendDigit(key))}
-          >
-            {key}
-          </button>
-        ))}
+        {renderNumberKey("0")}
+        <span className="keypad__spacer" aria-hidden="true" />
         <span className="keypad__spacer" aria-hidden="true" />
       </div>
     </section>
