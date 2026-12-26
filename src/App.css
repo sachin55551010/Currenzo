@@ -173,7 +173,7 @@
 
 .currency-card {
   min-width: 0;
-  min-height: 96px;
+  min-height: 76px;
   padding: 10px 12px 7px;
   overflow: hidden;
   border: 1px solid #eaeeea;
@@ -311,16 +311,6 @@
   background: transparent;
   text-align: left;
   cursor: pointer;
-}
-
-.currency-card__country {
-  display: block;
-  margin-top: 2px;
-  overflow: hidden;
-  color: #a2aaa5;
-  font-size: 9px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .panel-divider {
@@ -688,7 +678,7 @@ a:focus-visible {
   }
 
   .currency-card {
-    min-height: 94px;
+    min-height: 74px;
     padding: 9px 10px 7px;
   }
 
@@ -747,7 +737,6 @@ a:focus-visible {
 :root[data-theme="dark"] .app-footer,
 :root[data-theme="dark"] .currency-card__country-name,
 :root[data-theme="dark"] .currency-card__name,
-:root[data-theme="dark"] .currency-card__country,
 :root[data-theme="dark"] .currency-picker__subtitle,
 :root[data-theme="dark"] .currency-picker__footer,
 :root[data-theme="dark"] .currency-option__name {

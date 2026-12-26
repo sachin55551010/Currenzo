@@ -69,7 +69,6 @@ export function CurrencyCard({ currency, index }: CurrencyCardProps) {
           {formatAmount(convertedAmount)}
         </button>
       )}
-      <span className="currency-card__country">{currency.name}</span>
     </article>
   );
 }
