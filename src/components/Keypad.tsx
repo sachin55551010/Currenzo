@@ -1,5 +1,19 @@
 import { useAppContext } from "../context/AppContext";
 
+const gridAreas: Record<string, string> = {
+  "7": "seven",
+  "8": "eight",
+  "9": "nine",
+  "4": "four",
+  "5": "five",
+  "6": "six",
+  "1": "one",
+  "2": "two",
+  "3": "three",
+  ".": "decimal",
+  "0": "zero",
+};
+
 function BackspaceIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -13,7 +27,7 @@ export function Keypad() {
   const { appendDigit, appendDecimal, clearAmount, deleteDigit } = useAppContext();
   const renderNumberKey = (key: string) => (
     <button
-      className={`key${key === "0" ? " key--zero" : ""}`}
+      className={`key key--${gridAreas[key]}`}
       key={key}
       type="button"
       onClick={() => (key === "." ? appendDecimal() : appendDigit(key))}
@@ -26,16 +40,26 @@ export function Keypad() {
     <section className="keypad-section" aria-label="Amount keypad">
       <div className="keypad">
         {["7", "8", "9"].map(renderNumberKey)}
-        <button className="key key--utility" type="button" onClick={clearAmount}>C</button>
-        {["4", "5", "6"].map(renderNumberKey)}
-        <button className="key key--utility" type="button" onClick={deleteDigit} aria-label="Delete last digit">
+        <button
+          className="key key--utility key--delete"
+          type="button"
+          onClick={deleteDigit}
+          aria-label="Delete last digit"
+        >
           <BackspaceIcon />
         </button>
-        {["1", "2", "3", "."].map(renderNumberKey)}
-        <span className="keypad__spacer" aria-hidden="true" />
+        {["4", "5", "6"].map(renderNumberKey)}
+        {["1", "2", "3"].map(renderNumberKey)}
+        <button
+          className="key key--utility key--clear"
+          type="button"
+          onClick={clearAmount}
+          aria-label="Clear amount"
+        >
+          C
+        </button>
         {renderNumberKey("0")}
-        <span className="keypad__spacer" aria-hidden="true" />
-        <span className="keypad__spacer" aria-hidden="true" />
+        {renderNumberKey(".")}
       </div>
     </section>
   );

@@ -184,9 +184,8 @@ function App() {
 
         <div className="converter-panel">
           <CurrencyGrid />
-          <div className="panel-divider" />
-          <Keypad />
         </div>
+        <Keypad />
       </main>
 
       {showInstallHelp && (

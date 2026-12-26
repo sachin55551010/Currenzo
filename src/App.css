@@ -171,7 +171,6 @@
 .converter-panel {
   display: flex;
   min-height: 0;
-  flex: 1;
   flex-direction: column;
   margin-top: 12px;
   padding: 20px;
@@ -351,19 +350,21 @@
   cursor: pointer;
 }
 
-.panel-divider {
-  flex: 0 0 1px;
-  height: 1px;
-  margin: 23px 0 20px;
-  background: #edf0ed;
-}
-
 .keypad-section {
   display: flex;
   min-height: 0;
   flex: 1;
   align-items: center;
   justify-content: center;
+  margin-top: 12px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid #e7ebe7;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow:
+    0 15px 40px rgba(30, 49, 39, 0.045),
+    0 2px 6px rgba(30, 49, 39, 0.02);
 }
 
 .keypad {
@@ -371,24 +372,29 @@
   width: 100%;
   height: min(100%, 270px);
   min-height: 0;
-  max-width: 440px;
+  max-width: 400px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-areas:
+    "seven eight nine delete"
+    "four five six delete"
+    "one two three clear"
+    "zero zero decimal clear";
+  gap: 12px;
 }
 
 .key {
   display: grid;
   min-height: 0;
   place-items: center;
-  border: 1px solid #edf0ec;
-  border-radius: 12px;
-  background: #fafbfa;
-  color: #3c4840;
+  border: 1px solid #e2e8e1;
+  border-radius: 13px;
+  background: #f9faf8;
+  color: #28352d;
   font-family: "Manrope", sans-serif;
   font-size: clamp(17px, 1.8vw, 20px);
-  font-weight: 600;
-  box-shadow: 0 2px 5px rgba(30, 49, 39, 0.035);
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(30, 49, 39, 0.055);
   cursor: pointer;
   transition:
     transform 100ms ease,
@@ -398,8 +404,8 @@
 }
 
 .key:hover {
-  border-color: #d4dfc7;
-  background: #f5f8f1;
+  border-color: #cdd9c4;
+  background: #f1f5ec;
 }
 
 .key:active {
@@ -407,11 +413,16 @@
 }
 
 .key--utility {
-  border-color: #e9ede8;
-  background: #f2f5f0;
-  color: #62734f;
+  border-color: #ea580c;
+  background: #ea580c;
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
+}
+
+.key--utility:hover {
+  border-color: #c2410c;
+  background: #c2410c;
 }
 
 .key--utility svg {
@@ -419,12 +430,56 @@
   height: 20px;
 }
 
-.key--zero {
-  grid-column: 2;
+.key--seven {
+  grid-area: seven;
 }
 
-.keypad__spacer {
-  min-height: 1px;
+.key--eight {
+  grid-area: eight;
+}
+
+.key--nine {
+  grid-area: nine;
+}
+
+.key--four {
+  grid-area: four;
+}
+
+.key--five {
+  grid-area: five;
+}
+
+.key--six {
+  grid-area: six;
+}
+
+.key--one {
+  grid-area: one;
+}
+
+.key--two {
+  grid-area: two;
+}
+
+.key--three {
+  grid-area: three;
+}
+
+.key--decimal {
+  grid-area: decimal;
+}
+
+.key--zero {
+  grid-area: zero;
+}
+
+.key--clear {
+  grid-area: clear;
+}
+
+.key--delete {
+  grid-area: delete;
 }
 
 .app-footer {
@@ -755,6 +810,12 @@ a:focus-visible {
     border-radius: 16px;
   }
 
+  .keypad-section {
+    margin-top: 10px;
+    padding: 12px 10px;
+    border-radius: 16px;
+  }
+
   .currency-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
@@ -832,6 +893,12 @@ a:focus-visible {
     padding-bottom: 11px;
   }
 
+  .keypad-section {
+    margin-top: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
   .section-heading {
     margin-bottom: 8px;
   }
@@ -856,10 +923,6 @@ a:focus-visible {
   .currency-card__amount {
     margin-top: 4px;
     font-size: 15px;
-  }
-
-  .panel-divider {
-    margin: 11px 0 9px;
   }
 
   .keypad {
@@ -982,16 +1045,24 @@ a:focus-visible {
   color: #d1e8ad;
 }
 
-:root[data-theme="dark"] .panel-divider,
 :root[data-theme="dark"] .currency-picker__list,
 :root[data-theme="dark"] .currency-option {
   border-color: #303030;
 }
 
+:root[data-theme="dark"] .keypad-section {
+  border-color: #2b2b2b;
+  background: #141414;
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
 :root[data-theme="dark"] .key {
-  border-color: #353535;
-  background: #222;
+  border-color: #383838;
+  background: #202020;
   color: #ededed;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 }
 
 :root[data-theme="dark"] .key:hover {
@@ -1000,9 +1071,14 @@ a:focus-visible {
 }
 
 :root[data-theme="dark"] .key--utility {
-  border-color: #3b3b3b;
-  background: #292929;
-  color: #c4d9a7;
+  border-color: #ea580c;
+  background: #ea580c;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .key--utility:hover {
+  border-color: #c2410c;
+  background: #c2410c;
 }
 
 :root[data-theme="dark"] .currency-picker-backdrop {
