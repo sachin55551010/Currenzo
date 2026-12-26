@@ -27,6 +27,8 @@ export const defaultCurrencies: Currency[] = [
   { code: "QAR", country: "Qatar", name: "Qatari Riyal", flag: "🇶🇦" },
   { code: "AED", country: "United Arab Emirates", name: "UAE Dirham", flag: "🇦🇪" },
   { code: "CNY", country: "China", name: "Chinese Yuan", flag: "🇨🇳" },
+  { code: "CHF", country: "Switzerland", name: "Swiss Franc", flag: "🇨🇭" },
+  { code: "AUD", country: "Australia", name: "Australian Dollar", flag: "🇦🇺" },
 ];
 
 const backupUsdRates: Record<string, number> = {
@@ -38,6 +40,8 @@ const backupUsdRates: Record<string, number> = {
   QAR: 3.64,
   AED: 3.67,
   CNY: 7.1,
+  CHF: 0.89,
+  AUD: 1.55,
 };
 
 type RateSource = "loading" | "live" | "backup";

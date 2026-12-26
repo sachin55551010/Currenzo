@@ -32,10 +32,12 @@ function App() {
   const quoteCurrency = activeCurrency.code === "EUR" ? "USD" : "EUR";
   const exchangeRate = rates[quoteCurrency] / rates[activeCurrency.code];
   const rateDescription = rateSource === "live"
-    ? `Reference rates${rateDate ? ` · ${new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(`${rateDate}T12:00:00`))}` : ""}`
+    ? rateDate
+      ? `Updated ${new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(`${rateDate}T12:00:00`))}`
+      : "Live rates"
     : rateSource === "backup"
-      ? "Backup reference rates"
-      : "Getting today’s rates";
+      ? "Backup rates"
+      : "Loading rates";
 
   return (
     <main className="app-shell">
@@ -47,7 +49,6 @@ function App() {
           <span className="brand__name">ratewise</span>
         </a>
         <div className="topbar__actions">
-          <div className="topbar__note"><span className="status-dot" /> Simple, clear currency conversion</div>
           <button
             className="theme-toggle"
             type="button"
@@ -61,11 +62,7 @@ function App() {
       </header>
 
       <section className="intro" id="top">
-        <div className="intro__copy">
-          <p className="eyebrow intro__eyebrow">A little more worldwide</p>
-          <h1>Every currency,<br /><span>one clear view.</span></h1>
-          <p className="intro__description">Pick a currency, enter an amount, and see the rest fall into place.</p>
-        </div>
+        <h1>Currency converter</h1>
         <div className="rate-pill" aria-live="polite">
           <span className="rate-pill__icon" aria-hidden="true">↗</span>
           <span className="rate-pill__content">

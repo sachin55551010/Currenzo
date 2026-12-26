@@ -10,7 +10,6 @@
 
 .topbar,
 .brand,
-.topbar__note,
 .rate-pill,
 .rate-pill__content,
 .section-heading,
@@ -92,28 +91,13 @@
   letter-spacing: -0.7px;
 }
 
-.topbar__note {
-  gap: 8px;
-  color: #77817c;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #8ac03e;
-  box-shadow: 0 0 0 3px #e4efd7;
-}
-
 .intro {
-  min-height: 210px;
+  min-height: 112px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 36px;
-  padding: 31px 4px 27px;
+  gap: 24px;
+  padding: 24px 4px;
 }
 
 .eyebrow {
@@ -130,21 +114,10 @@
   margin: 0;
   color: #17211e;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(37px, 5vw, 53px);
+  font-size: clamp(27px, 3vw, 33px);
   font-weight: 700;
-  letter-spacing: -2.7px;
+  letter-spacing: -1.4px;
   line-height: 1.08;
-}
-
-.intro h1 span {
-  color: #83948c;
-}
-
-.intro__description {
-  margin: 13px 0 0;
-  color: #77817c;
-  font-size: 13px;
-  line-height: 1.65;
 }
 
 .rate-pill {
@@ -237,12 +210,6 @@
   margin-bottom: 15px;
 }
 
-.section-heading .eyebrow {
-  margin-bottom: 4px;
-  font-size: 9px;
-  letter-spacing: 1.1px;
-}
-
 .section-heading h2 {
   margin: 0;
   font-family: "Manrope", sans-serif;
@@ -251,7 +218,6 @@
   letter-spacing: -0.4px;
 }
 
-.section-heading__hint,
 .keypad-heading__currency {
   margin: 12px 0 0;
   color: #9aa39d;
@@ -260,7 +226,7 @@
 
 .currency-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 11px;
 }
 
@@ -752,32 +718,28 @@ a:focus-visible {
   font-size: 9px;
 }
 
+@media (max-width: 960px) {
+  .currency-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
   .app-shell {
     width: min(100% - 36px, 560px);
     padding-top: 16px;
   }
 
-  .topbar__note {
-    font-size: 10px;
-  }
-
   .intro {
     min-height: auto;
     align-items: flex-start;
     flex-direction: column;
-    gap: 17px;
-    padding: 31px 2px 20px;
+    gap: 14px;
+    padding: 20px 2px;
   }
 
   .intro h1 {
-    font-size: clamp(39px, 11vw, 50px);
-    letter-spacing: -2.5px;
-  }
-
-  .intro__description {
-    max-width: 330px;
-    font-size: 12px;
+    font-size: 27px;
   }
 
   .rate-pill {
@@ -835,12 +797,6 @@ a:focus-visible {
     font-size: 17px;
   }
 
-  .section-heading__hint {
-    max-width: 110px;
-    text-align: right;
-    line-height: 1.5;
-  }
-
   .app-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -870,16 +826,6 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 420px) {
-  .topbar__note {
-    gap: 0;
-    font-size: 0;
-  }
-}
-
-:root[data-theme="dark"] .topbar__note,
-:root[data-theme="dark"] .intro__description,
-:root[data-theme="dark"] .section-heading__hint,
 :root[data-theme="dark"] .app-footer,
 :root[data-theme="dark"] .currency-card__country-name,
 :root[data-theme="dark"] .currency-card__name,
@@ -901,10 +847,6 @@ a:focus-visible {
 :root[data-theme="dark"] .currency-picker__header h2,
 :root[data-theme="dark"] .currency-option__country {
   color: #e8efe9;
-}
-
-:root[data-theme="dark"] .intro h1 span {
-  color: #9bac9f;
 }
 
 :root[data-theme="dark"] .brand__mark {

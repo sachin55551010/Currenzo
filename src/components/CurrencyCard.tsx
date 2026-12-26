@@ -8,10 +8,34 @@ type CurrencyCardProps = {
 
 function formatAmount(value: number) {
   if (!Number.isFinite(value)) return "—";
-  return new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: 2,
-  }).format(value);
+
+  // Trim the decimal text before formatting so the displayed amount never rounds up.
+  const isNegative = value < 0;
+  const [coefficient, exponentText] = Math.abs(value).toString().toLowerCase().split("e");
+  const exponent = Number(exponentText ?? 0);
+  const [wholePart, decimalPart = ""] = coefficient.split(".");
+  const digits = `${wholePart}${decimalPart}`;
+  const decimalPosition = wholePart.length + exponent;
+
+  let integerPart: string;
+  let fractionPart: string;
+  if (decimalPosition <= 0) {
+    integerPart = "0";
+    fractionPart = `${"0".repeat(-decimalPosition)}${digits}`;
+  } else if (decimalPosition >= digits.length) {
+    integerPart = `${digits}${"0".repeat(decimalPosition - digits.length)}`;
+    fractionPart = "";
+  } else {
+    integerPart = digits.slice(0, decimalPosition);
+    fractionPart = digits.slice(decimalPosition);
+  }
+
+  const groupedInteger = (integerPart.replace(/^0+(?=\d)/, "") || "0").replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    ",",
+  );
+  const twoDecimals = fractionPart.padEnd(2, "0").slice(0, 2);
+  return `${isNegative ? "-" : ""}${groupedInteger}.${twoDecimals}`;
 }
 
 export function CurrencyCard({ currency, index }: CurrencyCardProps) {
