@@ -179,7 +179,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const appendDigit = useCallback((digit: string) => {
     setAmountState((current) => {
-      const value = current === "0" ? digit : `${current}${digit}`;
+      const value = current === "0" || current === "0.00" ? digit : `${current}${digit}`;
       return cleanAmount(value);
     });
   }, []);
@@ -235,7 +235,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         nextCurrency.code,
       );
       if (Number.isFinite(convertedAmount)) {
-        setAmountState(cleanAmount(convertedAmount.toFixed(2)));
+        const nextAmount = cleanAmount(convertedAmount.toFixed(2));
+        setAmountState(Number(nextAmount) === 0 ? "0" : nextAmount);
       }
       setActiveIndex(index);
     },
