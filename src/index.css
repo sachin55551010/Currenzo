@@ -14,8 +14,8 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  color: #e8efe9;
-  background: #111712;
+  color: #f0f0f0;
+  background: #080808;
 }
 
 :root[data-theme="light"] {

@@ -807,7 +807,7 @@ a:focus-visible {
 :root[data-theme="dark"] .currency-picker__subtitle,
 :root[data-theme="dark"] .currency-picker__footer,
 :root[data-theme="dark"] .currency-option__name {
-  color: #9eaaa2;
+  color: #a1a1a1;
 }
 
 :root[data-theme="dark"] .eyebrow {
@@ -819,17 +819,17 @@ a:focus-visible {
 :root[data-theme="dark"] .currency-card__amount,
 :root[data-theme="dark"] .currency-picker__header h2,
 :root[data-theme="dark"] .currency-option__country {
-  color: #e8efe9;
+  color: #f0f0f0;
 }
 
 :root[data-theme="dark"] .brand__mark {
-  background: #2b3c2e;
+  background: #252525;
 }
 
 :root[data-theme="dark"] .converter-panel,
 :root[data-theme="dark"] .currency-picker {
-  border-color: #2b372e;
-  background: #19221b;
+  border-color: #2b2b2b;
+  background: #141414;
   box-shadow:
     0 15px 40px rgba(0, 0, 0, 0.14),
     0 2px 6px rgba(0, 0, 0, 0.08);
@@ -837,69 +837,69 @@ a:focus-visible {
 
 :root[data-theme="dark"] .refresh-button,
 :root[data-theme="dark"] .theme-toggle {
-  border-color: #344036;
-  background: #202b23;
-  color: #c0cec3;
+  border-color: #353535;
+  background: #202020;
+  color: #c9c9c9;
 }
 
 :root[data-theme="dark"] .refresh-button:hover:not(:disabled),
 :root[data-theme="dark"] .theme-toggle:hover {
   border-color: #536c3e;
-  background: #293727;
+  background: #2b2b2b;
   color: #d4efaa;
 }
 
 :root[data-theme="dark"] .currency-card {
-  border-color: #2c3830;
-  background: #1b251e;
+  border-color: #303030;
+  background: #191919;
 }
 
 :root[data-theme="dark"] .currency-card:hover {
-  border-color: #526446;
+  border-color: #505050;
 }
 
 :root[data-theme="dark"] .currency-card--active {
   border-color: #829d57;
-  background: #222e23;
+  background: #202020;
   box-shadow: inset 0 0 0 1px rgba(141, 174, 87, 0.12);
 }
 
 :root[data-theme="dark"] .currency-card__flag,
 :root[data-theme="dark"] .currency-option__flag {
-  border-color: #39453b;
-  background: #263129;
+  border-color: #383838;
+  background: #242424;
 }
 
 :root[data-theme="dark"] .currency-card__chevron {
-  background: #29352c;
-  color: #b6c3b9;
+  background: #292929;
+  color: #c5c5c5;
 }
 
 :root[data-theme="dark"] .currency-card--active .currency-card__chevron {
-  background: #33432b;
+  background: #303030;
   color: #d1e8ad;
 }
 
 :root[data-theme="dark"] .panel-divider,
 :root[data-theme="dark"] .currency-picker__list,
 :root[data-theme="dark"] .currency-option {
-  border-color: #2b372e;
+  border-color: #303030;
 }
 
 :root[data-theme="dark"] .key {
-  border-color: #303d34;
-  background: #222d25;
-  color: #e5ede7;
+  border-color: #353535;
+  background: #222;
+  color: #ededed;
 }
 
 :root[data-theme="dark"] .key:hover {
-  border-color: #536747;
-  background: #2a382a;
+  border-color: #5b5b5b;
+  background: #303030;
 }
 
 :root[data-theme="dark"] .key--utility {
-  border-color: #354335;
-  background: #29352a;
+  border-color: #3b3b3b;
+  background: #292929;
   color: #c4d9a7;
 }
 
@@ -908,9 +908,9 @@ a:focus-visible {
 }
 
 :root[data-theme="dark"] .currency-picker__search {
-  border-color: #39463d;
-  background: #202a23;
-  color: #aab8ae;
+  border-color: #383838;
+  background: #202020;
+  color: #b8b8b8;
 }
 
 :root[data-theme="dark"] .currency-picker__search:focus-within {
@@ -922,32 +922,32 @@ a:focus-visible {
 }
 
 :root[data-theme="dark"] .currency-picker__search input::placeholder {
-  color: #849188;
+  color: #8e8e8e;
 }
 
 :root[data-theme="dark"] .currency-picker__close {
-  border-color: #364238;
-  background: #222d25;
-  color: #b9c5bc;
+  border-color: #383838;
+  background: #222;
+  color: #c5c5c5;
 }
 
 :root[data-theme="dark"] .currency-option {
-  background: #19221b;
+  background: #141414;
 }
 
 :root[data-theme="dark"] .currency-option:hover,
 :root[data-theme="dark"] .currency-option--selected {
-  background: #243025;
+  background: #252525;
 }
 
 :root[data-theme="dark"] .currency-option__code {
-  border-color: #3b4935;
-  background: #263323;
+  border-color: #414141;
+  background: #292929;
   color: #c1db9a;
 }
 
 :root[data-theme="dark"] .currency-picker__message {
-  color: #b3beb5;
+  color: #b8b8b8;
 }
 
 :root[data-theme="dark"] button:focus-visible,
