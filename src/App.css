@@ -394,7 +394,7 @@ a:focus-visible {
   z-index: 20;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: start center;
   padding: 20px;
 }
 
@@ -413,6 +413,7 @@ a:focus-visible {
   position: relative;
   display: flex;
   width: min(100%, 540px);
+  height: min(740px, calc(100vh - 40px));
   max-height: min(740px, calc(100vh - 40px));
   flex-direction: column;
   padding: 23px;
@@ -699,6 +700,7 @@ a:focus-visible {
   }
 
   .currency-picker {
+    height: calc(100vh - 20px);
     max-height: calc(100vh - 20px);
     padding: 17px 13px 13px;
     border-radius: 15px;
