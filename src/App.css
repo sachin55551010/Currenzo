@@ -202,6 +202,13 @@
   letter-spacing: -0.4px;
 }
 
+.rate-status {
+  margin: -5px 0 9px;
+  color: #66736b;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
 .currency-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -824,7 +831,7 @@ a:focus-visible {
   .keypad {
     width: 100%;
     max-width: none;
-    height: min(100%, 240px);
+    height: 100%;
     gap: 9px;
   }
 
@@ -932,6 +939,12 @@ a:focus-visible {
   }
 }
 
+@media (max-width: 760px) {
+  .keypad {
+    height: 100%;
+  }
+}
+
 @media (max-width: 480px) {
   .currency-picker-layer {
     padding: 10px;
@@ -959,7 +972,8 @@ a:focus-visible {
 :root[data-theme="dark"] .currency-card__name,
 :root[data-theme="dark"] .currency-picker__subtitle,
 :root[data-theme="dark"] .currency-picker__footer,
-:root[data-theme="dark"] .currency-option__name {
+:root[data-theme="dark"] .currency-option__name,
+:root[data-theme="dark"] .rate-status {
   color: #a1a1a1;
 }
 

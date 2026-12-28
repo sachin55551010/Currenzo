@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -44,7 +45,7 @@ const backupUsdRates: Record<string, number> = {
   AUD: 1.55,
 };
 
-type RateSource = "loading" | "live" | "backup";
+type RateSource = "loading" | "live" | "mixed" | "reference" | "backup";
 type Theme = "light" | "dark";
 type ThemePreference = Theme | "system";
 
@@ -56,7 +57,7 @@ type AppContextValue = {
   amount: string;
   rates: Record<string, number>;
   rateSource: RateSource;
-  rateDate: string | null;
+  rateUpdatedAt: string | null;
   isRefreshing: boolean;
   theme: Theme;
   toggleTheme: () => void;
@@ -67,7 +68,7 @@ type AppContextValue = {
   appendDecimal: () => void;
   clearAmount: () => void;
   deleteDigit: () => void;
-  refreshRates: () => Promise<void>;
+  refreshRates: (currencyCodes?: string[]) => Promise<void>;
   convert: (value: number, from: string, to: string) => number;
 };
 
@@ -91,8 +92,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [amount, setAmountState] = useState("1");
   const [rates, setRates] = useState(backupUsdRates);
   const [rateSource, setRateSource] = useState<RateSource>("loading");
-  const [rateDate, setRateDate] = useState<string | null>(null);
+  const [rateUpdatedAt, setRateUpdatedAt] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const selectedCurrenciesRef = useRef(selectedCurrencies);
   const [themePreference, setThemePreference] = useState<ThemePreference>(() => {
     try {
       const savedTheme = window.localStorage.getItem("ratewise-theme");
@@ -105,33 +107,111 @@ export function AppProvider({ children }: { children: ReactNode }) {
     window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
   );
 
-  const refreshRates = useCallback(async () => {
+  useEffect(() => {
+    selectedCurrenciesRef.current = selectedCurrencies;
+  }, [selectedCurrencies]);
+
+  const refreshRates = useCallback(async (currencyCodes?: string[]) => {
     setIsRefreshing(true);
 
     try {
-      const response = await fetch(
-        "https://api.frankfurter.dev/v2/rates?base=USD",
-      );
-      if (!response.ok) throw new Error("Could not load exchange rates");
+      const requestedCodes = [...new Set(
+        (currencyCodes ?? selectedCurrenciesRef.current.map(({ code }) => code))
+          .map((code) => code.toUpperCase()),
+      )];
+      const quoteCodes = requestedCodes.filter((code) => code !== "USD");
+      const spotQuotes = await Promise.all(quoteCodes.map(async (code) => {
+        try {
+          const url = new URL("https://www.currencyexchangetool.com/api/v1/convert");
+          url.search = new URLSearchParams({ amount: "1", from: "USD", to: code }).toString();
+          const response = await fetch(url, { cache: "no-store" });
+          if (!response.ok) throw new Error("Could not load market quote");
 
-      const data = (await response.json()) as Array<{
-        base: string;
-        quote: string;
-        rate: number;
-        date: string;
-      }>;
+          const data = (await response.json()) as {
+            success?: boolean;
+            from?: string;
+            to?: string;
+            rate?: number;
+            updatedAt?: string;
+          };
+          if (
+            data.success !== true
+            || data.from?.toUpperCase() !== "USD"
+            || data.to?.toUpperCase() !== code
+            || !Number.isFinite(data.rate)
+            || (data.rate ?? 0) <= 0
+          ) {
+            throw new Error("Market quote was invalid");
+          }
+          const updatedAt = typeof data.updatedAt === "string"
+            && Number.isFinite(Date.parse(data.updatedAt))
+            ? data.updatedAt
+            : null;
+          return { code, rate: data.rate as number, updatedAt };
+        } catch {
+          return null;
+        }
+      }));
+
       const nextRates: Record<string, number> = { USD: 1 };
-      data.forEach(({ quote, rate }) => {
-        if (Number.isFinite(rate) && rate > 0) nextRates[quote] = rate;
+      const spotDates: string[] = [];
+      spotQuotes.forEach((quote) => {
+        if (!quote) return;
+        nextRates[quote.code] = quote.rate;
+        if (quote.updatedAt) spotDates.push(quote.updatedAt);
+      });
+      const spotCount = Object.keys(nextRates).length - 1;
+      const missingCodes = requestedCodes.filter((code) => !nextRates[code]);
+      let referenceDate: string | null = null;
+      let referenceCount = 0;
+
+      if (missingCodes.length > 0) {
+        try {
+          const response = await fetch(
+            "https://api.frankfurter.dev/v2/rates?base=USD",
+          );
+          if (!response.ok) throw new Error("Could not load reference rates");
+
+          const data = (await response.json()) as Array<{
+            quote: string;
+            rate: number;
+            date: string;
+          }>;
+          const missingSet = new Set(missingCodes);
+          data.forEach(({ quote, rate, date }) => {
+            if (!missingSet.has(quote) || !Number.isFinite(rate) || rate <= 0) return;
+            nextRates[quote] = rate;
+            referenceCount += 1;
+            if (date && (!referenceDate || date < referenceDate)) referenceDate = date;
+          });
+        } catch {
+          // Keep successful market quotes and use bundled estimates only for missing currencies.
+        }
+      }
+
+      let backupCount = 0;
+      requestedCodes.forEach((code) => {
+        if (!nextRates[code] && backupUsdRates[code]) {
+          nextRates[code] = backupUsdRates[code];
+          backupCount += 1;
+        }
       });
 
       setRates(nextRates);
-      setRateDate(data[0]?.date ?? null);
-      setRateSource("live");
+      setRateUpdatedAt(spotDates.sort().at(-1) ?? referenceDate);
+      if (spotCount === quoteCodes.length) {
+        setRateSource("live");
+      } else if (spotCount > 0 || (referenceCount > 0 && backupCount > 0)) {
+        setRateSource("mixed");
+      } else if (referenceCount > 0) {
+        setRateSource("reference");
+      } else {
+        setRateSource("backup");
+      }
     } catch {
       setRates(backupUsdRates);
       setRateSource("backup");
-      setRateDate(null);
+      setRateUpdatedAt(null);
     } finally {
       setIsRefreshing(false);
     }
@@ -196,9 +276,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         current.map((item, itemIndex) => (itemIndex === index ? currency : item)),
       );
       setActiveIndex(index);
-      if (!rates[currency.code]) void refreshRates();
+      if (!rates[currency.code]) {
+        void refreshRates([
+          ...selectedCurrencies.map(({ code }) => code),
+          currency.code,
+        ]);
+      }
     },
-    [rates, refreshRates],
+    [rates, refreshRates, selectedCurrencies],
   );
 
   const deleteDigit = useCallback(() => {
@@ -252,7 +337,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       amount,
       rates,
       rateSource,
-      rateDate,
+      rateUpdatedAt,
       isRefreshing,
       theme,
       toggleTheme,
@@ -274,7 +359,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       amount,
       rates,
       rateSource,
-      rateDate,
+      rateUpdatedAt,
       isRefreshing,
       theme,
       toggleTheme,
